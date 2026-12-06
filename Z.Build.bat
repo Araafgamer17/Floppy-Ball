@@ -46,10 +46,6 @@ if errorlevel 1 (
 
 del /q "%GAME_NAME%.love" >nul
 
-if not exist "Texture" (
-    echo [WARNING] "Texture" folder was not found next to "%GAME_NAME%.exe".
-    echo Make sure your Texture folder is placed beside "%GAME_NAME%.exe" before running it.
-)
 
 echo.
 echo Done! Built "%GAME_NAME%.exe" successfully.
