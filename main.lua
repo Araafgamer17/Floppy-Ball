@@ -1,6 +1,6 @@
--- Flop Ball (LÃ–VE / Love2D)
+-- Floppy Ball (LÖVE / Love2D)
 
-
+local textures = {}
 local gameState = "start" -- "start", "play", "gameover"
 local score = 0
 local highScore = 0
@@ -28,7 +28,29 @@ local pipeWidth = 70
 local groundHeight = 80
 local groundScroll = 0
 
+-- Helper to safely load textures from Texture/ folder
+local function loadTexture(path)
+    if love.filesystem.getInfo(path) then
+        local img = love.graphics.newImage(path)
+        img:setFilter("linear", "linear")
+        return img
+    end
+    return nil
+end
 
+function love.load()
+    math.randomseed(os.time())
+
+    -- Load your custom textures
+    textures.ball = loadTexture("Texture/ball.png")
+    textures.pipe = loadTexture("Texture/pipe.png")
+    textures.bg = loadTexture("Texture/bg.png")
+    textures.ground = loadTexture("Texture/ground.png")
+
+    -- Set a cute readable font
+    fontLarge = love.graphics.newFont(36)
+    fontMedium = love.graphics.newFont(20)
+end
 
 local function resetGame()
     ball.y = 300
@@ -249,7 +271,7 @@ function love.draw()
         love.graphics.setColor(1, 1, 1)
         love.graphics.printf("Floppy Ball", 0, 140, w, "center")
         love.graphics.setFont(fontMedium)
-        love.graphics.printf("Click or Press Space to Flop!", 0, 195, w, "center")
+        love.graphics.printf("Click or Press Space to Flopping!", 0, 195, w, "center")
     elseif gameState == "gameover" then
         -- Cute rounded card
         love.graphics.setColor(1, 1, 1, 0.92)
